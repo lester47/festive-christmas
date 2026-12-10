@@ -169,6 +169,7 @@ export class Stage {
     this.layout = null;
     this.target = null;
     this.withCard = false;
+    this.galleryOpen = false;
     this.W = 0;
     this.H = 0;
     this.dpr = 1;
@@ -240,8 +241,12 @@ export class Stage {
     return to;
   }
 
+  setGalleryOpen(open) {
+    this.galleryOpen = open;
+  }
+
   targetLayout() {
-    return fitLayout(this.W, this.H, this.withCard);
+    return fitLayout(this.W, this.H, this.withCard || this.galleryOpen);
   }
 
   camera(yaw = this.yaw, lay = this.layout) {

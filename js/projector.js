@@ -1,6 +1,6 @@
 // 投影端：只顯示樹、目前這張作品、倒數數字與點選放大。所有指令來自主持台。
-import { Stage } from './stage.js';
-import { createState, cardVisible, countdownSeconds } from './core.js';
+import { Stage } from './stage.js?v=card-nav-1';
+import { createState, cardVisible, countdownSeconds, hungCardPosition } from './core.js?v=card-nav-1';
 import { fitLayout } from './tree.js';
 import { loadState, getImage, openChannel } from './store.js';
 import { blobToBitmap, renderRotated, rotatedURL } from './images.js';
@@ -13,6 +13,12 @@ const cardImg = cardEl.querySelector('img');
 const cdEl = $('#countdown');
 const zoomEl = $('#zoom');
 const zoomImg = zoomEl.querySelector('img');
+const zoomPrev = $('#zoomPrev');
+const zoomNext = $('#zoomNext');
+const zoomClose = $('#zoomClose');
+const zoomPosition = $('#zoomPosition');
+let zoomRequest = 0;
+let pendingZoomId = null;
 
 const bitmaps = new Map(); // id → ImageBitmap
 const thumbRot = new Map(); // id → 縮圖使用的角度
@@ -62,12 +68,14 @@ async function applyNow(s) {
   const prev = state;
   await ensureImages(s);
   const newly = prev ? s.hung.filter((id) => !prev.hung.includes(id)) : [];
-  const fly = newly.length === 1 && shownCardId === newly[0] && !cardEl.hidden && s.motion !== 'reduced';
+  const fly = newly.length === 1 && shownCardId === newly[0] && !cardEl.hidden && zoomEl.hidden && s.motion !== 'reduced';
   if (fly) stage.hide(newly[0]);
   state = s;
   stage.setState(s);
   document.body.classList.toggle('reduced', s.motion === 'reduced');
-  if (zoomEl.dataset.id && !s.works.some((w) => w.id === zoomEl.dataset.id)) closeZoom();
+  if ((zoomEl.dataset.id && !s.hung.includes(zoomEl.dataset.id)) ||
+      (pendingZoomId && !s.hung.includes(pendingZoomId))) closeZoom();
+  else if (!zoomEl.hidden) updateZoomControls();
   if (fly) flyToTree(newly[0]);
   await updateCard();
 }
@@ -111,7 +119,9 @@ async function displayURL(id) {
 function positionCard() {
   const { width, height } = canvas.getBoundingClientRect();
   const r = fitLayout(width, height, true).card;
-  Object.assign(cardEl.style, { left: r.x + 'px', top: r.y + 'px', width: r.w + 'px', height: r.h + 'px' });
+  const bounds = { left: r.x + 'px', top: r.y + 'px', width: r.w + 'px', height: r.h + 'px' };
+  Object.assign(cardEl.style, bounds);
+  Object.assign(zoomEl.style, bounds);
 }
 addEventListener('resize', positionCard);
 
@@ -181,19 +191,59 @@ function flyToTree(id) {
   anim.finished.then(done, done);
 }
 
+function updateZoomControls() {
+  if (!zoomPosition || !zoomPrev || !zoomNext) return;
+  const pos = hungCardPosition(state.hung, zoomEl.dataset.id);
+  zoomPosition.textContent = (pos.index + 1) + ' / ' + pos.total;
+  zoomPrev.setAttribute('aria-disabled', String(!pos.prevId));
+  zoomNext.setAttribute('aria-disabled', String(!pos.nextId));
+}
+
 async function openZoom(id) {
-  if (!state || !state.hung.includes(id)) return;
-  const url = await displayURL(id);
-  if (!url) return;
+  if (!state?.hung.includes(id)) return;
+  const ticket = ++zoomRequest;
+  pendingZoomId = id;
+  let url;
+  try {
+    url = await displayURL(id);
+  } catch (e) {
+    console.warn('Unable to show the selected ornament', e);
+  }
+  if (ticket !== zoomRequest) return;
+  pendingZoomId = null;
+  if (!url || !state.hung.includes(id)) return;
+  const firstOpen = zoomEl.hidden;
   zoomImg.src = url;
   zoomEl.dataset.id = id;
+  positionCard();
+  stage.setGalleryOpen(true);
+  document.body.classList.add('gallery-open');
   zoomEl.hidden = false;
+  updateZoomControls();
+  if (firstOpen) zoomClose?.focus({ preventScroll: true });
 }
+
+function stepZoom(dir) {
+  if (zoomEl.hidden) return;
+  const pos = hungCardPosition(state.hung, pendingZoomId || zoomEl.dataset.id);
+  const id = dir < 0 ? pos.prevId : pos.nextId;
+  if (id) openZoom(id);
+}
+
 function closeZoom() {
+  zoomRequest++;
+  pendingZoomId = null;
+  if (zoomEl.hidden) return;
   zoomEl.hidden = true;
   delete zoomEl.dataset.id;
+  zoomImg.removeAttribute('src');
+  stage.setGalleryOpen(false);
+  document.body.classList.remove('gallery-open');
 }
-zoomEl.addEventListener('click', closeZoom);
+
+zoomPrev?.addEventListener('click', () => stepZoom(-1));
+zoomNext?.addEventListener('click', () => stepZoom(1));
+zoomClose?.addEventListener('click', closeZoom);
 
 // 倒數數字
 function tick() {
@@ -220,7 +270,14 @@ function toggleFullscreen() {
 canvas.addEventListener('dblclick', toggleFullscreen);
 addEventListener('keydown', (e) => {
   if (e.key === 'f' || e.key === 'F') return toggleFullscreen();
-  if (e.key === 'Escape' && !zoomEl.hidden) return closeZoom();
+  if (!zoomEl.hidden) {
+    if (e.key === 'Escape' || e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      if (e.key === 'Escape') closeZoom();
+      else stepZoom(e.key === 'ArrowLeft' ? -1 : 1);
+    }
+    return;
+  }
   const cmd = keyToCommand(e);
   if (cmd) {
     e.preventDefault();

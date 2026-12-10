@@ -39,6 +39,17 @@ export function nextPending(s, afterId) {
   return null;
 }
 
+/** 按掛上樹的順序瀏覽，不包含尚未掛上的卡片。 */
+export function hungCardPosition(hung, id) {
+  const index = hung.indexOf(id);
+  return {
+    index,
+    total: hung.length,
+    prevId: index > 0 ? hung[index - 1] : null,
+    nextId: index >= 0 && index + 1 < hung.length ? hung[index + 1] : null,
+  };
+}
+
 /** 投影端是否應顯示「目前這張」的大卡 */
 export function cardVisible(s) {
   return !!(s && s.phase !== 'prep' && s.currentId && !s.hung.includes(s.currentId) && !s.countdown);
