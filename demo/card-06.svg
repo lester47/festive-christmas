@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200" font-family="Microsoft JhengHei, PingFang TC, Noto Sans TC, sans-serif">
+  <rect width="1600" height="1200" fill="#eef6ef"/>
+  <rect x="30" y="30" width="1540" height="1140" rx="28" fill="none" stroke="#1f4d34" stroke-width="14" stroke-dasharray="40 18"/>
+  <text x="90" y="140" font-size="64" font-weight="700" fill="#1f4d34">閱讀分享卡</text>
+  <circle cx="1460" cy="130" r="72" fill="#d8b56a"/><text x="1460" y="156" font-size="72" font-weight="800" text-anchor="middle" fill="#3a2506">06</text>
+  <rect x="90" y="200" width="640" height="880" rx="24" fill="#cfe6f5"/>
+  <ellipse cx="410" cy="960" rx="300" ry="70" fill="#eaf6ff" stroke="#9cc8e6" stroke-width="6"/>
+  <ellipse cx="410" cy="620" rx="140" ry="170" fill="#9a6232"/>
+  <ellipse cx="410" cy="730" rx="70" ry="55" fill="#c99566"/>
+  <circle cx="410" cy="720" r="26" fill="#a3142b"/>
+  <circle cx="360" cy="600" r="16" fill="#2b1a0e"/><circle cx="460" cy="600" r="16" fill="#2b1a0e"/>
+  <g fill="none" stroke="#6b4123" stroke-width="18" stroke-linecap="round">
+    <path d="M330 470 L 260 330 M 290 400 L 220 400 M 275 365 L 300 300"/>
+    <path d="M490 470 L 560 330 M 530 400 L 600 400 M 545 365 L 520 300"/>
+  </g>
+  <path d="M300 900 l 60 -40 M 520 900 l -60 -40" stroke="#5a7a90" stroke-width="10" stroke-linecap="round"/>
+  <text x="800" y="290" font-size="52" font-weight="700" fill="#1f4d34">《麋鹿學溜冰》</text>
+  <text x="800" y="380" font-size="40" fill="#4d6a55">示範讀者：松針班 小樹</text>
+  <g font-size="44" fill="#2b2b2b">
+    <text x="800" y="500">麋鹿摔倒了好多次，</text>
+    <text x="800" y="580">最後還是學會轉圈圈。</text>
+    <text x="800" y="660">最喜歡的一句話：</text>
+    <text x="800" y="740" fill="#1f4d34">「跌倒就是在練習站起來。」</text>
+    <text x="800" y="840">我也要練習騎腳踏車。</text>
+  </g>
+  <g stroke="#cfe0d2" stroke-width="3"><line x1="800" y1="515" x2="1500" y2="515"/><line x1="800" y1="595" x2="1500" y2="595"/><line x1="800" y1="675" x2="1500" y2="675"/><line x1="800" y1="755" x2="1500" y2="755"/><line x1="800" y1="855" x2="1500" y2="855"/></g>
+  <text x="1500" y="1110" font-size="30" fill="#8aa08f" text-anchor="end">A Festive Christmas 示範卡（虛構內容）</text>
+</svg>

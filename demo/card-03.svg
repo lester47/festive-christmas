@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1600" viewBox="0 0 1200 1600" font-family="Microsoft JhengHei, PingFang TC, Noto Sans TC, sans-serif">
+  <rect width="1200" height="1600" fill="#eef7fb"/>
+  <rect x="30" y="30" width="1140" height="1540" rx="28" fill="none" stroke="#2a6f97" stroke-width="12" stroke-dasharray="6 16" stroke-linecap="round"/>
+  <text x="80" y="140" font-size="60" font-weight="700" fill="#1d4f6e">閱讀分享卡</text>
+  <circle cx="1060" cy="120" r="66" fill="#d8b56a"/><text x="1060" y="146" font-size="66" font-weight="800" text-anchor="middle" fill="#3a2506">03</text>
+  <rect x="80" y="210" width="1040" height="640" rx="30" fill="#bfe0f0"/>
+  <path d="M80 640 Q 330 520 600 640 T 1120 600 L1120 850 L80 850 Z" fill="#ffffff"/>
+  <path d="M80 720 Q 400 640 760 730 T 1120 700 L1120 850 L80 850 Z" fill="#f2f8fc"/>
+  <g fill="#3a7cc0">
+    <ellipse cx="240" cy="790" rx="22" ry="34" transform="rotate(-20 240 790)"/><ellipse cx="330" cy="740" rx="22" ry="34" transform="rotate(-20 330 740)"/>
+    <ellipse cx="440" cy="770" rx="22" ry="34" transform="rotate(-20 440 770)"/><ellipse cx="540" cy="715" rx="22" ry="34" transform="rotate(-20 540 715)"/>
+    <ellipse cx="650" cy="740" rx="22" ry="34" transform="rotate(-20 650 740)"/><ellipse cx="760" cy="690" rx="22" ry="34" transform="rotate(-20 760 690)"/>
+  </g>
+  <circle cx="930" cy="360" r="80" fill="#fff6c8"/>
+  <text x="80" y="950" font-size="54" font-weight="700" fill="#1d4f6e">《雪地裡的藍色腳印》</text>
+  <text x="80" y="1030" font-size="38" fill="#4d6a7a">示範讀者：冬青班 小米</text>
+  <g font-size="44" fill="#2b2b2b">
+    <text x="80" y="1140">原來藍色腳印是迷路的小企鵝，</text>
+    <text x="80" y="1215">大家一起帶牠回家。</text>
+    <text x="80" y="1290">最喜歡的一句話：</text>
+    <text x="80" y="1365" fill="#2a6f97">「跟著腳印，就不會孤單。」</text>
+  </g>
+  <g stroke="#c9dde8" stroke-width="3"><line x1="80" y1="1155" x2="1120" y2="1155"/><line x1="80" y1="1230" x2="1120" y2="1230"/><line x1="80" y1="1305" x2="1120" y2="1305"/><line x1="80" y1="1380" x2="1120" y2="1380"/></g>
+  <text x="1120" y="1530" font-size="28" fill="#7a95a5" text-anchor="end">A Festive Christmas 示範卡（虛構內容）</text>
+</svg>

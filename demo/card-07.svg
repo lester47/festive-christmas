@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200" font-family="Microsoft JhengHei, PingFang TC, Noto Sans TC, sans-serif">
+  <rect width="1600" height="1200" fill="#eaf4fb"/>
+  <rect x="30" y="30" width="1540" height="1140" rx="28" fill="none" stroke="#0f4c75" stroke-width="14"/>
+  <text x="90" y="140" font-size="64" font-weight="700" fill="#0f4c75">閱讀分享卡</text>
+  <circle cx="1460" cy="130" r="72" fill="#d8b56a"/><text x="1460" y="156" font-size="72" font-weight="800" text-anchor="middle" fill="#3a2506">07</text>
+  <rect x="90" y="200" width="640" height="880" rx="24" fill="#0b2a4a"/>
+  <g fill="#5aa9e6" opacity=".5"><circle cx="180" cy="300" r="12"/><circle cx="640" cy="420" r="16"/><circle cx="240" cy="920" r="10"/><circle cx="600" cy="980" r="14"/></g>
+  <path d="M180 620 Q 360 460 560 620 Q 360 780 180 620 Z" fill="#f28c38"/>
+  <polygon points="560,620 660,540 660,700" fill="#f28c38"/>
+  <circle cx="260" cy="600" r="18" fill="#fff"/><circle cx="262" cy="600" r="8" fill="#222"/>
+  <path d="M250 520 Q 220 420 300 380" fill="none" stroke="#f2c14e" stroke-width="8"/>
+  <circle cx="306" cy="372" r="26" fill="#fff6b0"/>
+  <rect x="330" y="800" width="200" height="160" rx="10" fill="#a3142b"/>
+  <rect x="418" y="800" width="24" height="160" fill="#f2dca0"/><rect x="330" y="868" width="200" height="24" fill="#f2dca0"/>
+  <ellipse cx="400" cy="790" rx="40" ry="22" fill="#f2dca0"/><ellipse cx="460" cy="790" rx="40" ry="22" fill="#f2dca0"/>
+  <text x="800" y="290" font-size="52" font-weight="700" fill="#0f4c75">《燈籠魚的禮物》</text>
+  <text x="800" y="380" font-size="40" fill="#456a85">示範讀者：海星班 小安</text>
+  <g font-size="44" fill="#2b2b2b">
+    <text x="800" y="500">深海很黑，燈籠魚把自己的</text>
+    <text x="800" y="580">光當作禮物，照亮朋友回家。</text>
+    <text x="800" y="660">最喜歡的一句話：</text>
+    <text x="800" y="740" fill="#0f4c75">「一點點光也很夠用。」</text>
+    <text x="800" y="840">我想當會幫忙的人。</text>
+  </g>
+  <g stroke="#c8dceb" stroke-width="3"><line x1="800" y1="515" x2="1500" y2="515"/><line x1="800" y1="595" x2="1500" y2="595"/><line x1="800" y1="675" x2="1500" y2="675"/><line x1="800" y1="755" x2="1500" y2="755"/><line x1="800" y1="855" x2="1500" y2="855"/></g>
+  <text x="1500" y="1110" font-size="30" fill="#7f9bb0" text-anchor="end">A Festive Christmas 示範卡（虛構內容）</text>
+</svg>

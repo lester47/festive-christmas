@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1600" viewBox="0 0 1200 1600" font-family="Microsoft JhengHei, PingFang TC, Noto Sans TC, sans-serif">
+  <rect width="1200" height="1600" fill="#f3f0ff"/>
+  <rect x="30" y="30" width="1140" height="1540" rx="28" fill="none" stroke="#4a3d8f" stroke-width="12"/>
+  <text x="80" y="140" font-size="60" font-weight="700" fill="#3b2f7a">閱讀分享卡</text>
+  <circle cx="1060" cy="120" r="66" fill="#d8b56a"/><text x="1060" y="146" font-size="66" font-weight="800" text-anchor="middle" fill="#3a2506">02</text>
+  <rect x="80" y="210" width="1040" height="640" rx="30" fill="#1d1a46"/>
+  <circle cx="200" cy="300" r="6" fill="#fff"/><circle cx="950" cy="280" r="8" fill="#fff"/><circle cx="1020" cy="520" r="5" fill="#fff"/><circle cx="300" cy="700" r="6" fill="#fff"/>
+  <ellipse cx="560" cy="640" rx="200" ry="120" fill="#c8ccd8"/><ellipse cx="560" cy="620" rx="170" ry="90" fill="#e9ecf3"/>
+  <rect x="740" y="610" width="320" height="44" rx="22" fill="#c8ccd8" transform="rotate(-12 740 630)"/>
+  <polygon points="560,330 600,440 715,445 625,515 657,625 560,560 463,625 495,515 405,445 520,440" fill="#ffd54a" stroke="#b8860b" stroke-width="8"/>
+  <text x="80" y="950" font-size="54" font-weight="700" fill="#3b2f7a">《星星掉進湯匙裡》</text>
+  <text x="80" y="1030" font-size="38" fill="#5a5470">示範讀者：月光班 阿豆</text>
+  <g font-size="44" fill="#2b2b2b">
+    <text x="80" y="1140">星星掉進湯匙，小女孩把它</text>
+    <text x="80" y="1215">送回天空。我覺得她很溫柔。</text>
+    <text x="80" y="1290">最喜歡的一句話：</text>
+    <text x="80" y="1365" fill="#4a3d8f">「發光的東西要和大家分享。」</text>
+  </g>
+  <g stroke="#cfc8e8" stroke-width="3"><line x1="80" y1="1155" x2="1120" y2="1155"/><line x1="80" y1="1230" x2="1120" y2="1230"/><line x1="80" y1="1305" x2="1120" y2="1305"/><line x1="80" y1="1380" x2="1120" y2="1380"/></g>
+  <text x="1120" y="1530" font-size="28" fill="#8a84a8" text-anchor="end">A Festive Christmas 示範卡（虛構內容）</text>
+</svg>

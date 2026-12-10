@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1600" viewBox="0 0 1200 1600" font-family="Microsoft JhengHei, PingFang TC, Noto Sans TC, sans-serif">
+  <rect width="1200" height="1600" fill="#fff8e6"/>
+  <rect x="30" y="30" width="1140" height="1540" rx="28" fill="none" stroke="#b8860b" stroke-width="12" stroke-dasharray="40 18"/>
+  <text x="80" y="140" font-size="60" font-weight="700" fill="#7a5418">閱讀分享卡</text>
+  <circle cx="1060" cy="120" r="66" fill="#a3142b"/><text x="1060" y="146" font-size="66" font-weight="800" text-anchor="middle" fill="#fff">08</text>
+  <rect x="80" y="210" width="1040" height="640" rx="30" fill="#7d1020"/>
+  <path d="M120 300 Q 600 460 1080 300" fill="none" stroke="#1f4d34" stroke-width="16"/>
+  <g fill="#f2c14e" stroke="#8a6420" stroke-width="6">
+    <path d="M250 360 q -50 10 -50 80 l -18 26 h136 l -18 -26 q 0 -70 -50 -80z"/>
+    <path d="M450 410 q -50 10 -50 80 l -18 26 h136 l -18 -26 q 0 -70 -50 -80z"/>
+    <path d="M650 410 q -50 10 -50 80 l -18 26 h136 l -18 -26 q 0 -70 -50 -80z"/>
+    <path d="M850 360 q -50 10 -50 80 l -18 26 h136 l -18 -26 q 0 -70 -50 -80z"/>
+  </g>
+  <g fill="#8a6420"><circle cx="250" cy="480" r="12"/><circle cx="450" cy="530" r="12"/><circle cx="650" cy="530" r="12"/><circle cx="850" cy="480" r="12"/></g>
+  <g fill="#f2dca0" font-size="60" font-weight="800"><text x="300" y="740">叮</text><text x="560" y="780">噹</text><text x="820" y="730">叮</text></g>
+  <text x="80" y="950" font-size="54" font-weight="700" fill="#7a5418">《一百顆鈴鐺》</text>
+  <text x="80" y="1030" font-size="38" fill="#7a6a4a">示範讀者：金鈴班 小柚</text>
+  <g font-size="44" fill="#2b2b2b">
+    <text x="80" y="1140">小鎮要湊齊一百顆鈴鐺，</text>
+    <text x="80" y="1215">最後一顆是大家的笑聲。</text>
+    <text x="80" y="1290">最喜歡的一句話：</text>
+    <text x="80" y="1365" fill="#a3142b">「少一顆也沒關係，一起響就好。」</text>
+  </g>
+  <g stroke="#ecdcb4" stroke-width="3"><line x1="80" y1="1155" x2="1120" y2="1155"/><line x1="80" y1="1230" x2="1120" y2="1230"/><line x1="80" y1="1305" x2="1120" y2="1305"/><line x1="80" y1="1380" x2="1120" y2="1380"/></g>
+  <text x="1120" y="1530" font-size="28" fill="#a89a7a" text-anchor="end">A Festive Christmas 示範卡（虛構內容）</text>
+</svg>

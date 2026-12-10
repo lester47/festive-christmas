@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1200" viewBox="0 0 1600 1200" font-family="Microsoft JhengHei, PingFang TC, Noto Sans TC, sans-serif">
+  <rect width="1600" height="1200" fill="#fbf4e4"/>
+  <rect x="30" y="30" width="1540" height="1140" rx="28" fill="none" stroke="#a3142b" stroke-width="14" stroke-dasharray="40 18"/>
+  <text x="90" y="140" font-size="64" font-weight="700" fill="#7d1020">閱讀分享卡</text>
+  <circle cx="1460" cy="130" r="72" fill="#d8b56a"/><text x="1460" y="156" font-size="72" font-weight="800" text-anchor="middle" fill="#3a2506">01</text>
+  <rect x="90" y="200" width="640" height="880" rx="24" fill="#dfeee6"/>
+  <rect x="90" y="860" width="640" height="220" fill="#ffffff"/>
+  <path d="M90 860 Q 250 800 410 860 T 730 860" fill="#ffffff"/>
+  <line x1="120" y1="905" x2="700" y2="905" stroke="#6b4123" stroke-width="10"/>
+  <rect x="160" y="700" width="200" height="140" rx="18" fill="#a3142b"/>
+  <rect x="370" y="730" width="160" height="110" rx="14" fill="#1f4d34"/>
+  <rect x="540" y="730" width="150" height="110" rx="14" fill="#c9a24a"/>
+  <rect x="190" y="620" width="70" height="90" fill="#7d1020"/>
+  <circle cx="210" cy="850" r="34" fill="#3a2a1a"/><circle cx="320" cy="850" r="34" fill="#3a2a1a"/>
+  <circle cx="420" cy="850" r="28" fill="#3a2a1a"/><circle cx="490" cy="850" r="28" fill="#3a2a1a"/>
+  <circle cx="580" cy="850" r="28" fill="#3a2a1a"/><circle cx="650" cy="850" r="28" fill="#3a2a1a"/>
+  <ellipse cx="450" cy="700" rx="34" ry="46" fill="#8a5a2b"/><path d="M420 690 l60 0 M416 712 l68 0 M424 734 l52 0" stroke="#5a3515" stroke-width="6"/>
+  <circle cx="230" cy="560" r="30" fill="#fff" opacity=".85"/><circle cx="270" cy="500" r="40" fill="#fff" opacity=".7"/><circle cx="320" cy="430" r="50" fill="#fff" opacity=".55"/>
+  <circle cx="620" cy="320" r="10" fill="#fff"/><circle cx="520" cy="270" r="8" fill="#fff"/><circle cx="160" cy="300" r="9" fill="#fff"/>
+  <text x="800" y="290" font-size="52" font-weight="700" fill="#1f4d34">《松果火車的冬天》</text>
+  <text x="800" y="380" font-size="40" fill="#5c4a2e">示範讀者：雪松班 小葉</text>
+  <g font-size="44" fill="#2b2b2b">
+    <text x="800" y="500">火車載著松果去給每一隻</text>
+    <text x="800" y="580">小動物，我覺得它很勇敢。</text>
+    <text x="800" y="660">最喜歡的一句話：</text>
+    <text x="800" y="740" fill="#a3142b">「慢慢開，也會到。」</text>
+    <text x="800" y="840">我想送松果給隔壁的同學。</text>
+  </g>
+  <g stroke="#d8c7a4" stroke-width="3"><line x1="800" y1="515" x2="1500" y2="515"/><line x1="800" y1="595" x2="1500" y2="595"/><line x1="800" y1="675" x2="1500" y2="675"/><line x1="800" y1="755" x2="1500" y2="755"/><line x1="800" y1="855" x2="1500" y2="855"/></g>
+  <text x="1500" y="1110" font-size="30" fill="#9a8a6a" text-anchor="end">A Festive Christmas 示範卡（虛構內容）</text>
+</svg>

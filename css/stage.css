@@ -1,0 +1,112 @@
+/* 投影端：像揭開耶誕櫥窗。沒有任何按鈕、檔名或草稿。 */
+:root {
+  --pine: #0d2b1d;
+  --berry: #8e1528;
+  --gold: #d8b56a;
+  --gold-deep: #8a6420;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; }
+body.projector {
+  background:
+    radial-gradient(ellipse 60% 55% at 50% 45%, #1c3a2a 0%, #0c1f16 55%, #050d09 100%);
+  color: #fff;
+  font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", system-ui, sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+}
+body.idle { cursor: none; }
+
+/* 櫥窗佈景（純 CSS） */
+.window { position: fixed; inset: 0; pointer-events: none; }
+.snow {
+  position: absolute; inset: 0; opacity: .35;
+  background-image:
+    radial-gradient(1.5px 1.5px at 20px 30px, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 90px 120px, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 150px 60px, #e8f4ff 50%, transparent 51%),
+    radial-gradient(1px 1px at 210px 170px, #fff 50%, transparent 51%);
+  background-size: 240px 220px;
+  animation: snow 38s linear infinite;
+}
+@keyframes snow { to { background-position: 60px 660px, -40px 660px, 30px 660px, -20px 660px; } }
+.valance {
+  position: absolute; left: 0; right: 0; top: 0; height: 3.2vh;
+  background:
+    radial-gradient(circle at 50% 0, transparent 60%, rgba(0,0,0,.25) 61%) 0 100% / 6vh 2vh repeat-x,
+    linear-gradient(#5c0b18, #8e1528 70%, #6d0f1f);
+  box-shadow: 0 .4vh 1.2vh rgba(0,0,0,.5);
+  border-bottom: .35vh solid var(--gold);
+}
+.curtain {
+  position: absolute; top: 0; bottom: 0; width: 3.2vw;
+  background: repeating-linear-gradient(90deg, #4f0914 0 .6vw, #8e1528 .9vw, #5e0c19 1.4vw);
+  box-shadow: 0 0 2vw rgba(0,0,0,.6);
+}
+.curtain.left { left: 0; border-right: .25vw solid var(--gold-deep); }
+.curtain.right { right: 0; border-left: .25vw solid var(--gold-deep); }
+.floor {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 9vh;
+  background: linear-gradient(#2a170c, #160b05);
+  box-shadow: inset 0 1.2vh 2vh rgba(0,0,0,.6);
+}
+
+#stage { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
+
+/* 正在分享的作品：放在側邊，不遮住樹 */
+.card {
+  position: fixed; margin: 0; display: flex; align-items: center; justify-content: center;
+  pointer-events: none;
+  transition: opacity .45s ease, transform .45s ease;
+}
+.card.enter { opacity: 0; transform: translateX(-4vw) scale(.96); }
+.card img {
+  max-width: 100%; max-height: 100%; display: block;
+  background: #fff;
+  border: clamp(4px, .7vmin, 12px) solid #f6ecd3;
+  outline: clamp(2px, .35vmin, 6px) solid var(--gold);
+  border-radius: .6vmin;
+  box-shadow: 0 2vmin 5vmin rgba(0,0,0,.55), 0 0 0 1.2vmin rgba(216,181,106,.15);
+}
+
+.flyer {
+  position: fixed; left: 0; top: 0; z-index: 5; pointer-events: none;
+  transform-origin: 0 0;
+  background: #f6ecd3; border-radius: .6vmin;
+  box-shadow: 0 1vmin 3vmin rgba(0,0,0,.5);
+  overflow: hidden;
+}
+.flyer img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+.countdown {
+  position: fixed; left: 50%; bottom: 9vh; transform: translateX(-50%);
+  font-size: min(22vh, 30vw); line-height: 1; font-weight: 800;
+  color: #ffe7a8; text-shadow: 0 0 3vh rgba(255,190,80,.9), 0 .6vh 0 #7a4f12;
+  pointer-events: none; z-index: 4;
+}
+.countdown.tick { animation: tick 1s ease-out; }
+@keyframes tick { from { transform: translateX(-50%) scale(1.35); opacity: .2; } 30% { opacity: 1; } to { transform: translateX(-50%) scale(1); } }
+
+.zoom {
+  position: fixed; inset: 0; z-index: 10;
+  background: rgba(3, 10, 6, .82);
+  display: flex; align-items: center; justify-content: center;
+  cursor: zoom-out;
+}
+.zoom img {
+  max-width: 88vw; max-height: 88vh;
+  background: #fff;
+  border: clamp(5px, .9vmin, 14px) solid #f6ecd3;
+  outline: clamp(2px, .4vmin, 6px) solid var(--gold);
+  box-shadow: 0 3vmin 8vmin rgba(0,0,0,.6);
+  animation: pop .35s ease-out;
+}
+@keyframes pop { from { transform: scale(.6); opacity: 0; } }
+
+[hidden] { display: none !important; }
+body.reduced .snow { animation: none; }
+body.reduced .zoom img, body.reduced .countdown.tick { animation: none; }
+body.reduced .card { transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .snow { animation: none; }
+}

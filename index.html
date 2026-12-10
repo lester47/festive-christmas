@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; style-src 'self'; script-src 'self'; connect-src 'self' blob: data:">
+  <title>主持台｜A Festive Christmas 耶誕閱讀舞台</title>
+  <link rel="stylesheet" href="css/host.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
+        <polygon points="20,3 24.4,14.2 36.2,14.5 26.9,21.8 30.2,33.2 20,26.6 9.8,33.2 13.1,21.8 3.8,14.5 15.6,14.2" />
+      </svg>
+      <div>
+        <h1>A Festive Christmas</h1>
+        <p>耶誕閱讀舞台・主持台</p>
+      </div>
+    </div>
+    <div class="status">
+      <span id="projStatus" class="pill off">投影視窗：尚未開啟</span>
+      <button id="openProj" type="button">開啟投影視窗</button>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="panel prep" aria-labelledby="h-prep">
+      <h2 id="h-prep"><span class="step">1</span>備場</h2>
+      <div class="row">
+        <label class="btn primary file">選取照片…
+          <input type="file" id="fileInput" accept="image/*" multiple>
+        </label>
+        <button id="loadDemo" type="button">載入 10 張示範卡</button>
+      </div>
+      <p class="hint" id="importMsg">照片只存在這台電腦，會自動壓成適合投影的大小。</p>
+      <ol id="workList" class="works" aria-label="作品清單"></ol>
+      <p class="empty" id="emptyMsg">還沒有作品。請選取照片，或先載入示範卡試跑。</p>
+      <button id="startRehearsal" class="primary big" type="button">開始彩排</button>
+    </section>
+
+    <section class="panel share" aria-labelledby="h-share">
+      <h2 id="h-share"><span class="step">2</span>分享</h2>
+      <div class="now">
+        <div class="now-img"><img id="nowImg" alt="目前投影中的作品" hidden></div>
+        <div class="now-meta">
+          <p id="nowLabel" class="now-label">按「開始彩排」後，在這裡主持。</p>
+          <p id="progress" class="progress">已掛 0 / 0</p>
+        </div>
+      </div>
+      <div class="row actions">
+        <button id="hangBtn" class="primary big" type="button">掛上這張</button>
+        <button id="skipBtn" type="button">跳過</button>
+        <button id="undoBtn" type="button">復原上一張</button>
+      </div>
+    </section>
+
+    <section class="panel light" aria-labelledby="h-light">
+      <h2 id="h-light"><span class="step">3</span>點燈</h2>
+      <div class="row">
+        <button id="countdownBtn" class="primary" type="button">開始 5 秒倒數</button>
+        <button id="cancelBtn" type="button">取消倒數</button>
+        <button id="replayBtn" type="button">重播點燈</button>
+      </div>
+      <p id="cdLabel" class="cd-label" aria-live="polite"></p>
+      <h3>燈光</h3>
+      <div class="seg" id="lightModes" role="group" aria-label="燈光模式">
+        <button type="button" data-mode="warm">暖金燭光</button>
+        <button type="button" data-mode="candy">繽紛糖果</button>
+        <button type="button" data-mode="snow">雪夜藍白</button>
+      </div>
+      <h3>動態</h3>
+      <div class="seg" id="motionModes" role="group" aria-label="動態">
+        <button type="button" data-mode="soft">輕柔變化</button>
+        <button type="button" data-mode="steady">常亮</button>
+        <button type="button" data-mode="reduced">減少動態</button>
+      </div>
+    </section>
+
+    <section class="panel preview" aria-labelledby="h-preview">
+      <h2 id="h-preview">樹的預覽</h2>
+      <div class="preview-box"><canvas id="preview"></canvas></div>
+      <p class="hint">預覽可拖曳轉動，不影響投影畫面。</p>
+    </section>
+
+    <section class="panel backup" aria-labelledby="h-backup">
+      <h2 id="h-backup">活動備份</h2>
+      <p class="hint">每一步都自動存在這台電腦的瀏覽器裡；重要場次前請另存備份檔。</p>
+      <div class="row">
+        <button id="exportBtn" type="button">匯出備份</button>
+        <label class="btn file">匯入備份…
+          <input type="file" id="backupInput" accept=".json,application/json">
+        </label>
+        <button id="resetBtn" class="danger" type="button">清空活動</button>
+      </div>
+      <p class="hint" id="backupMsg"></p>
+    </section>
+
+    <section class="panel help" aria-labelledby="h-help">
+      <h2 id="h-help">快捷鍵</h2>
+      <dl id="shortcuts" class="keys"></dl>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+  <script type="module" src="js/host.js"></script>
+</body>
+</html>

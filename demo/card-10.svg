@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1600" viewBox="0 0 1200 1600" font-family="Microsoft JhengHei, PingFang TC, Noto Sans TC, sans-serif">
+  <rect width="1200" height="1600" fill="#fbf1e6"/>
+  <rect x="30" y="30" width="1140" height="1540" rx="28" fill="none" stroke="#6b4123" stroke-width="12"/>
+  <text x="80" y="140" font-size="60" font-weight="700" fill="#5a3515">閱讀分享卡</text>
+  <circle cx="1060" cy="120" r="66" fill="#d8b56a"/><text x="1060" y="146" font-size="66" font-weight="800" text-anchor="middle" fill="#3a2506">10</text>
+  <rect x="80" y="210" width="1040" height="640" rx="30" fill="#4a2c18"/>
+  <rect x="200" y="260" width="800" height="520" rx="12" fill="#1d3550"/>
+  <line x1="600" y1="260" x2="600" y2="780" stroke="#c9a46a" stroke-width="22"/>
+  <line x1="200" y1="520" x2="1000" y2="520" stroke="#c9a46a" stroke-width="22"/>
+  <rect x="200" y="260" width="800" height="520" rx="12" fill="none" stroke="#c9a46a" stroke-width="26"/>
+  <g fill="#fff"><circle cx="300" cy="330" r="8"/><circle cx="460" cy="420" r="6"/><circle cx="780" cy="340" r="7"/><circle cx="900" cy="440" r="6"/></g>
+  <rect x="160" y="760" width="880" height="50" fill="#8a5a2b"/>
+  <path d="M480 690 h140 v60 a30 30 0 0 1 -30 30 h-80 a30 30 0 0 1 -30 -30z" fill="#e9e2d6"/>
+  <path d="M620 705 a28 28 0 0 1 0 50" fill="none" stroke="#e9e2d6" stroke-width="12"/>
+  <g fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" opacity=".8">
+    <path d="M520 670 q -20 -30 0 -60 q 20 -30 0 -60"/><path d="M580 670 q -20 -30 0 -60 q 20 -30 0 -60"/>
+  </g>
+  <g stroke="#8a5a2b" stroke-width="16" stroke-linecap="round"><line x1="760" y1="740" x2="900" y2="700"/><line x1="770" y1="760" x2="910" y2="720"/></g>
+  <text x="80" y="950" font-size="54" font-weight="700" fill="#5a3515">《奶奶的肉桂窗》</text>
+  <text x="80" y="1030" font-size="38" fill="#7a5a3a">示範讀者：暖爐班 小芽</text>
+  <g font-size="44" fill="#2b2b2b">
+    <text x="80" y="1140">奶奶的窗戶總是飄出肉桂香，</text>
+    <text x="80" y="1215">路過的人都會停下來說晚安。</text>
+    <text x="80" y="1290">最喜歡的一句話：</text>
+    <text x="80" y="1365" fill="#a3142b">「香味是看不見的擁抱。」</text>
+  </g>
+  <g stroke="#ead6c0" stroke-width="3"><line x1="80" y1="1155" x2="1120" y2="1155"/><line x1="80" y1="1230" x2="1120" y2="1230"/><line x1="80" y1="1305" x2="1120" y2="1305"/><line x1="80" y1="1380" x2="1120" y2="1380"/></g>
+  <text x="1120" y="1530" font-size="28" fill="#a8927a" text-anchor="end">A Festive Christmas 示範卡（虛構內容）</text>
+</svg>

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; style-src 'self'; script-src 'self'; connect-src 'self' blob: data:">
+  <title>A Festive Christmas</title>
+  <link rel="stylesheet" href="css/stage.css">
+</head>
+<body class="projector">
+  <div class="window" aria-hidden="true">
+    <div class="snow"></div>
+    <div class="valance"></div>
+    <div class="curtain left"></div>
+    <div class="curtain right"></div>
+    <div class="floor"></div>
+  </div>
+  <canvas id="stage" aria-label="耶誕樹"></canvas>
+  <figure id="card" class="card" hidden><img alt=""></figure>
+  <div id="countdown" class="countdown" hidden aria-live="assertive"></div>
+  <div id="zoom" class="zoom" hidden><img alt=""></div>
+  <script type="module" src="js/projector.js"></script>
+</body>
+</html>

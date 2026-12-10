@@ -1,0 +1,231 @@
+// 投影端：只顯示樹、目前這張作品、倒數數字與點選放大。所有指令來自主持台。
+import { Stage } from './stage.js';
+import { cardVisible, countdownSeconds } from './core.js';
+import { fitLayout } from './tree.js';
+import { loadState, getImage, openChannel } from './store.js';
+import { blobToBitmap, renderRotated, rotatedURL } from './images.js';
+import { keyToCommand } from './keys.js';
+
+const $ = (s) => document.querySelector(s);
+const canvas = $('#stage');
+const cardEl = $('#card');
+const cardImg = cardEl.querySelector('img');
+const cdEl = $('#countdown');
+const zoomEl = $('#zoom');
+const zoomImg = zoomEl.querySelector('img');
+
+const bitmaps = new Map(); // id → ImageBitmap
+const thumbRot = new Map(); // id → 縮圖使用的角度
+const urls = new Map(); // `${id}:${rot}` → object URL
+let state = null;
+let shownCardId = null;
+let flightLockUntil = 0;
+let lastCd = 0;
+
+const stage = new Stage(canvas, { onTap: (id) => (id ? openZoom(id) : closeZoom()) });
+stage.start();
+
+const ch = openChannel((m) => {
+  if (m.type === 'state' && m.state) apply(m.state);
+});
+ch.postMessage({ type: 'hello', from: 'projector' });
+const beat = () => ch.postMessage({ type: 'projector', w: innerWidth, h: innerHeight });
+beat();
+setInterval(beat, 2000);
+addEventListener('pagehide', () => ch.postMessage({ type: 'projector-closed' }));
+
+loadState().then((s) => {
+  if (s && !state) apply(s);
+});
+
+let chain = Promise.resolve();
+function apply(s) {
+  chain = chain.then(() => applyNow(s)).catch((e) => console.error(e));
+}
+
+async function applyNow(s) {
+  if (state && s.rev < state.rev) return;
+  const prev = state;
+  await ensureImages(s);
+  const newly = prev ? s.hung.filter((id) => !prev.hung.includes(id)) : [];
+  const fly = newly.length === 1 && shownCardId === newly[0] && !cardEl.hidden && s.motion !== 'reduced';
+  if (fly) stage.hide(newly[0]);
+  state = s;
+  stage.setState(s);
+  document.body.classList.toggle('reduced', s.motion === 'reduced');
+  if (zoomEl.dataset.id && !s.works.some((w) => w.id === zoomEl.dataset.id)) closeZoom();
+  if (fly) flyToTree(newly[0]);
+  await updateCard();
+}
+
+async function ensureImages(s) {
+  const ids = new Set(s.works.map((w) => w.id));
+  for (const id of [...bitmaps.keys()]) {
+    if (!ids.has(id)) {
+      bitmaps.delete(id);
+      thumbRot.delete(id);
+    }
+  }
+  for (const [k, u] of [...urls]) {
+    if (!ids.has(k.split(':')[0])) {
+      URL.revokeObjectURL(u);
+      urls.delete(k);
+    }
+  }
+  for (const w of s.works) {
+    if (!bitmaps.has(w.id)) {
+      const rec = await getImage(w.id);
+      if (!rec) continue;
+      bitmaps.set(w.id, await blobToBitmap(rec.blob));
+    }
+    if (thumbRot.get(w.id) !== w.rot) {
+      stage.setThumb(w.id, renderRotated(bitmaps.get(w.id), w.rot, 220));
+      thumbRot.set(w.id, w.rot);
+    }
+  }
+}
+
+async function displayURL(id) {
+  const w = state.works.find((x) => x.id === id);
+  const bm = bitmaps.get(id);
+  if (!w || !bm) return null;
+  const key = `${id}:${w.rot}`;
+  if (!urls.has(key)) urls.set(key, await rotatedURL(bm, w.rot));
+  return urls.get(key);
+}
+
+function positionCard() {
+  const r = fitLayout(innerWidth, innerHeight, true).card;
+  Object.assign(cardEl.style, { left: r.x + 'px', top: r.y + 'px', width: r.w + 'px', height: r.h + 'px' });
+}
+addEventListener('resize', positionCard);
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function updateCard() {
+  const want = cardVisible(state) ? state.currentId : null;
+  if (want === shownCardId) return;
+  shownCardId = want;
+  if (!want) {
+    cardEl.hidden = true;
+    cardImg.removeAttribute('data-id');
+    return;
+  }
+  const wait = flightLockUntil - performance.now();
+  if (wait > 0) await sleep(wait);
+  const url = await displayURL(want);
+  if (shownCardId !== want || !url) return;
+  positionCard();
+  cardImg.src = url;
+  cardImg.dataset.id = want;
+  cardEl.hidden = false;
+  if (state.motion !== 'reduced') {
+    cardEl.classList.add('enter');
+    requestAnimationFrame(() => requestAnimationFrame(() => cardEl.classList.remove('enter')));
+  }
+}
+
+/** 卡片從側邊縮成掛飾、落到樹上 */
+function flyToTree(id) {
+  const r = cardImg.getBoundingClientRect();
+  const src = cardImg.src;
+  cardEl.hidden = true;
+  shownCardId = null;
+  const yaw = stage.faceOrnament(id, 1150);
+  const tgt = stage.ornamentScreenAt(id, yaw);
+  if (!tgt || r.width < 2) {
+    stage.reveal(id);
+    return;
+  }
+  const fl = document.createElement('div');
+  fl.className = 'flyer';
+  fl.style.width = r.width + 'px';
+  fl.style.height = r.height + 'px';
+  const im = document.createElement('img');
+  im.src = src;
+  im.alt = '';
+  fl.append(im);
+  document.body.append(fl);
+  const sx = tgt.w / r.width, sy = tgt.h / r.height;
+  const mx = r.left + (tgt.x - r.left) * 0.55;
+  const my = Math.min(r.top, tgt.y) - innerHeight * 0.06;
+  const ms = Math.max(sx, 0.28);
+  const anim = fl.animate(
+    [
+      { transform: `translate(${r.left}px, ${r.top}px) scale(1, 1)`, borderRadius: '6px' },
+      { offset: 0.5, transform: `translate(${mx}px, ${my}px) scale(${ms}, ${ms * (sy / sx)})`, borderRadius: '10px' },
+      { transform: `translate(${tgt.x}px, ${tgt.y}px) scale(${sx}, ${sy})`, borderRadius: '4px' },
+    ],
+    { duration: 1300, easing: 'cubic-bezier(.45,0,.25,1)', fill: 'forwards' }
+  );
+  flightLockUntil = performance.now() + 1100;
+  const done = () => {
+    fl.remove();
+    stage.reveal(id);
+  };
+  anim.finished.then(done, done);
+}
+
+async function openZoom(id) {
+  if (!state || !state.hung.includes(id)) return;
+  const url = await displayURL(id);
+  if (!url) return;
+  zoomImg.src = url;
+  zoomEl.dataset.id = id;
+  zoomEl.hidden = false;
+}
+function closeZoom() {
+  zoomEl.hidden = true;
+  delete zoomEl.dataset.id;
+}
+zoomEl.addEventListener('click', closeZoom);
+
+// 倒數數字
+function tick() {
+  requestAnimationFrame(tick);
+  const n = countdownSeconds(state, Date.now());
+  if (n !== lastCd) {
+    lastCd = n;
+    cdEl.hidden = n === 0;
+    if (n) {
+      cdEl.textContent = String(n);
+      cdEl.classList.remove('tick');
+      void cdEl.offsetWidth;
+      cdEl.classList.add('tick');
+    }
+  }
+}
+tick();
+
+// 全螢幕與按鍵轉送
+function toggleFullscreen() {
+  if (document.fullscreenElement) document.exitFullscreen();
+  else document.documentElement.requestFullscreen?.().catch(() => {});
+}
+canvas.addEventListener('dblclick', toggleFullscreen);
+addEventListener('keydown', (e) => {
+  if (e.key === 'f' || e.key === 'F') return toggleFullscreen();
+  if (e.key === 'Escape' && !zoomEl.hidden) return closeZoom();
+  const cmd = keyToCommand(e);
+  if (cmd) {
+    e.preventDefault();
+    ch.postMessage({ type: 'command', cmd });
+  }
+});
+
+// 一段時間不動就隱藏游標
+let idleT;
+addEventListener('pointermove', () => {
+  document.body.classList.remove('idle');
+  clearTimeout(idleT);
+  idleT = setTimeout(() => document.body.classList.add('idle'), 2500);
+});
+
+// 給自動化驗收腳本讀取的狀態（不顯示在畫面上）
+window.__afc = {
+  stage,
+  get state() { return state; },
+  cardId: () => (cardEl.hidden ? null : cardImg.dataset.id || null),
+  zoomedId: () => (zoomEl.hidden ? null : zoomEl.dataset.id || null),
+  countdown: () => (cdEl.hidden ? 0 : Number(cdEl.textContent)),
+};
