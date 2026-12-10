@@ -52,6 +52,9 @@ body.idle { cursor: none; }
 }
 
 #stage { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
+@media (orientation: portrait) {
+  #stage { height: 100dvh; }
+}
 
 /* 正在分享的作品：放在側邊，不遮住樹 */
 .card {

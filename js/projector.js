@@ -1,6 +1,6 @@
 // 投影端：只顯示樹、目前這張作品、倒數數字與點選放大。所有指令來自主持台。
 import { Stage } from './stage.js';
-import { cardVisible, countdownSeconds } from './core.js';
+import { createState, cardVisible, countdownSeconds } from './core.js';
 import { fitLayout } from './tree.js';
 import { loadState, getImage, openChannel } from './store.js';
 import { blobToBitmap, renderRotated, rotatedURL } from './images.js';
@@ -23,22 +23,36 @@ let flightLockUntil = 0;
 let lastCd = 0;
 
 const stage = new Stage(canvas, { onTap: (id) => (id ? openZoom(id) : closeZoom()) });
+// Draw the empty tree even if there is no host tab or saved activity yet.
+stage.setState(createState());
 stage.start();
 
-const ch = openChannel((m) => {
-  if (m.type === 'state' && m.state) apply(m.state);
-});
-ch.postMessage({ type: 'hello', from: 'projector' });
-const beat = () => ch.postMessage({ type: 'projector', w: innerWidth, h: innerHeight });
-beat();
-setInterval(beat, 2000);
-addEventListener('pagehide', () => ch.postMessage({ type: 'projector-closed' }));
-
-loadState().then((s) => {
-  if (s && !state) apply(s);
-});
-
 let chain = Promise.resolve();
+let ch = null;
+try {
+  ch = openChannel((m) => {
+    if (m.type === 'state' && m.state) apply(m.state);
+  });
+} catch (e) {
+  console.warn('Projector channel unavailable', e);
+}
+const beat = () => ch?.postMessage({ type: 'projector', w: innerWidth, h: innerHeight });
+const sync = () => {
+  ch?.postMessage({ type: 'hello', from: 'projector' });
+  beat();
+  // A phone may suspend the host on tab switch. Read its last saved state too.
+  loadState().then((saved) => {
+    if (saved && (!state || saved.rev > state.rev)) apply(saved);
+  }).catch((e) => console.warn('Projector saved state unavailable', e));
+};
+sync();
+setInterval(beat, 2000);
+addEventListener('pageshow', (e) => { if (e.persisted) sync(); });
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') sync();
+});
+addEventListener('pagehide', () => ch?.postMessage({ type: 'projector-closed' }));
+
 function apply(s) {
   chain = chain.then(() => applyNow(s)).catch((e) => console.error(e));
 }
@@ -95,7 +109,8 @@ async function displayURL(id) {
 }
 
 function positionCard() {
-  const r = fitLayout(innerWidth, innerHeight, true).card;
+  const { width, height } = canvas.getBoundingClientRect();
+  const r = fitLayout(width, height, true).card;
   Object.assign(cardEl.style, { left: r.x + 'px', top: r.y + 'px', width: r.w + 'px', height: r.h + 'px' });
 }
 addEventListener('resize', positionCard);
@@ -209,7 +224,7 @@ addEventListener('keydown', (e) => {
   const cmd = keyToCommand(e);
   if (cmd) {
     e.preventDefault();
-    ch.postMessage({ type: 'command', cmd });
+    ch?.postMessage({ type: 'command', cmd });
   }
 });
 
